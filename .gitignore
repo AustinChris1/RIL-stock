@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Secrets (Vercel writes the Blob token to .env.local)
+.env*
+!.env.example
+
+# Runtime data, created from the seed catalogue on first start
+server/data/*.json
+server/data/*.tmp
+!server/data/.gitkeep
+
+.vercel
