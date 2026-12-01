@@ -78,6 +78,21 @@ const FLOW = [
   { icon: Database, title: 'Data store', file: 'data/file-store.ts', text: 'Writes products.json and orders.json atomically. On Vercel, the same JSON goes to Blob storage.' },
 ];
 
+function FilePath({ file }: { file: string }) {
+  const parts = `server/src/${file}`.split('/');
+  return (
+    <code className="flow-file">
+      {parts.map((part, i) => (
+        <span key={`${part}-${i}`}>
+          {i > 0 && <wbr />}
+          {i > 0 && '/'}
+          {part}
+        </span>
+      ))}
+    </code>
+  );
+}
+
 function RequestFlow() {
   return (
     <Section
@@ -99,7 +114,7 @@ function RequestFlow() {
               <Icon size={18} />
             </span>
             <div>
-              <strong>{title}</strong> <code className="flow-file">server/src/{file}</code>
+              <strong>{title}</strong> <FilePath file={file} />
               <p>{text}</p>
             </div>
           </motion.li>
